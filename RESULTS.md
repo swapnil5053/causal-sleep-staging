@@ -335,3 +335,25 @@ difference.
 
 `REPRODUCIBILITY.md` maps each experiment to its config, its run directory and the commands that
 produced it.
+
+## 14. Analyses added after the ICASSP 2027 reviews
+
+The ICASSP 2027 reviews asked two questions this page had not answered: does the protocol excess
+depend on the 120 s buffer, and does it depend on how much history a scored position has seen.
+Both analyses below were run to answer them. Their predictions were registered before any run, in
+the decision log of the companion evaluation repository (entries 11 and 12), and the misses are
+reported with the hits.
+
+**Buffer length, warm-up and carried state** ([`results/review_buffer_sensitivity/`](results/review_buffer_sensitivity/README.md)).
+Existing checkpoints, five model and dataset settings, nothing retrained. Requiring 30 s of history
+before scoring recovers 72 to 89% of the causal arm's tiling loss, and with 90 s the arms are
+level. The excess grows as the buffer shrinks, +0.037 to +0.047 at 60 s against +0.029 to +0.034
+at 120 s, while the streaming difference moves by at most 0.009. Carrying recurrent state across
+the whole night lowered the causal kappa by 0.0126 rather than raising it, and tiling still
+overstates the cost against that baseline (+0.0173).
+
+**A trained 300 s buffer** ([`results/review_ctx300/`](results/review_ctx300/README.md)).
+Both convolutional arms retrained at 300 s, three seeds, five folds. The excess falls from +0.0314
+to +0.0185 (95% CI +0.0123 to +0.0247) and stays positive in all 15 folds. The streaming
+difference, +0.0225, is unresolved.
+

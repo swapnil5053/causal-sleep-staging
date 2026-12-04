@@ -70,6 +70,16 @@ scored under both protocols.
 `dodh_preprocessing_manifest.json` records how the DOD-H recordings were read, resampled and
 scored to consensus.
 
+## Added after the ICASSP 2027 reviews
+
+Both directories exist because reviewers asked for them. See section 14 of
+[`../RESULTS.md`](../RESULTS.md).
+
+| Directory | What it holds |
+|---|---|
+| [`review_buffer_sensitivity/`](review_buffer_sensitivity/README.md) | Buffer length, warm-up and carried state, scored on the existing checkpoints |
+| [`review_ctx300/`](review_ctx300/README.md) | Both convolutional arms retrained with a 300 s buffer |
+
 ## Baselines
 
 Three published models reproduced in-house, with their settings, per-fold numbers and the defects

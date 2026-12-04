@@ -106,7 +106,22 @@ The protocol excess reproduced at +0.0298, positive in all 15 folds. The gain to
 itself was +0.0353 against the convolutional model's +0.0350, an agreement to 0.0003 kappa between
 two architecture families sharing only the front end.
 
-## 9. What is still open
+## 9. The reviews, December 2026
+
+The ICASSP 2027 reviews came back on 3 December. One reviewer pointed out that most released
+stagers do not tile, and that the within-arm gain follows from the protocol by construction. Both
+points were fair. Tiling was our own earlier protocol, and the paper now presents it as a pitfall
+rather than as common practice. The same reviewer asked whether the excess is an artifact of the
+120 s buffer and of cold positions, and a second asked about warm-up. We had not tested either.
+
+So two more analyses were registered and run before the rebuttal. Scoring the existing checkpoints
+with a history requirement showed that 30 s of history recovers most of the causal arm's loss, and
+that shorter buffers make the excess larger. Retraining both arms at 300 s cut the excess to about
+60% of its 120 s value, still positive in every fold. One prediction failed outright. We expected
+carried recurrent state over the whole night to score better than a rolling buffer, and it scored
+worse. The results are in section 14 of [`../RESULTS.md`](../RESULTS.md).
+
+## 10. What is still open
 
 Both models are small and their absolute accuracy sits below published offline systems. A capacity
 check retrained the convolutional causal arm at 3.1 times the parameters. Its protocol gain came
